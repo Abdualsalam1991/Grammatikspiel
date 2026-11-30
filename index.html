@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grammatik-Kartenspiel A2.1</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#FBFAF0;--ink:#232810;--olive:#A6AD1E;--olive-d:#7C8212;--card-back:#A6AD1E;--card-front:#FFFFFF;--line:#DAD9B8;--ok:#2F8F4E;--no:#D2512F;--on-olive:#232810;--done:#E9EDB5;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1B1E0D;--ink:#F3F2DA;--olive:#B7BF2A;--olive-d:#D2DA4B;--card-back:#8E9519;--card-front:#262A14;--line:#464B24;--ok:#62C47F;--no:#F0846A;--on-olive:#14160A;--done:#333914;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1B1E0D;--ink:#F3F2DA;--olive:#B7BF2A;--olive-d:#D2DA4B;--card-back:#8E9519;--card-front:#262A14;--line:#464B24;--ok:#62C47F;--no:#F0846A;--on-olive:#14160A;--done:#333914;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Fredoka',ui-rounded,'Segoe UI',system-ui,sans-serif;min-height:100vh}
+main{max-width:980px;margin:0 auto;padding:20px 16px 40px}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:22px}
+h1{font-size:clamp(1.5rem,4vw,2.2rem);margin:0;font-weight:600;line-height:1.1}
+.sub{margin:4px 0 0;opacity:.75;font-size:1rem}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.score{font-weight:600;font-size:1.15rem;background:var(--done);padding:8px 14px;border-radius:999px}
+button{font:inherit;cursor:pointer;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:12px;padding:8px 14px}
+button:focus-visible{outline:3px solid var(--olive-d);outline-offset:2px}
+.primary{background:var(--olive);color:var(--on-olive);border-color:var(--olive-d);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px}
+.card{aspect-ratio:3/4;border-radius:16px;border:3px solid var(--olive-d);background:var(--card-back);color:var(--on-olive);font-size:3rem;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .18s;padding:0;
+background-image:radial-gradient(circle at 50% 50%,transparent 0 38%,rgba(255,255,255,.22) 38% 40%,transparent 40%)}
+.card:hover{transform:translateY(-5px) rotate(-1.5deg)}
+.card small{font-size:.95rem;font-weight:400}
+.card.done{background:var(--done);background-image:none;color:var(--ink);border-style:dashed}
+.card.done .st{font-size:1.1rem;letter-spacing:1px}
+.ov{position:fixed;inset:0;background:rgba(20,22,8,.62);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 12px calc(16px + env(safe-area-inset-bottom,0px));z-index:5}
+.ov.on{display:flex}
+.panel{background:var(--card-front);border:3px solid var(--olive-d);border-radius:20px;width:100%;max-width:720px;padding:18px 18px 22px;animation:pop .22s}
+@keyframes pop{from{transform:scale(.92) rotateY(50deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.panel{animation:none}.card{transition:none}}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.ph h2{margin:0;font-size:1.6rem}
+.task{border-top:2px solid var(--line);padding:12px 0}
+.tl{font-weight:600;color:var(--olive-d);font-size:1rem}
+.tq{font-size:1.2rem;margin:4px 0 8px;line-height:1.35}
+.sol{margin:6px 0 8px;padding:8px 12px;border-radius:12px;background:var(--done);font-size:1.1rem}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.ok{border-color:var(--ok);color:var(--ok)}.no{border-color:var(--no);color:var(--no)}
+.res{font-weight:600}
+.end{margin-top:12px;text-align:center;font-size:1.2rem}
+.dots{display:flex;gap:8px;margin:10px 0 6px}.dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--olive-d)}
+.dot.cur{background:var(--olive);transform:scale(1.2)}.dot.g1{background:var(--ok);border-color:var(--ok)}.dot.g0{background:var(--no);border-color:var(--no)}
+.big{font-size:clamp(1.4rem,4vw,1.9rem)!important;line-height:1.35;min-height:3.2em;display:flex;align-items:center}
+.sol{font-size:1.3rem!important}.nx{margin-top:12px;font-size:1.1rem}
+.dot.pass{background:var(--olive-d);border-color:var(--olive-d)}.nx{display:flex;gap:10px;flex-wrap:wrap}
+</style></head><body><main>
+<header><div><h1>Grammatik-Kartenspiel</h1><p class="sub">A2.1 · Wähle eine Karte. Die 5 Fragen erscheinen nacheinander.</p></div>
+<div class="bar"><span class="score" id="score">Gespielt: 0 / 13</span><button class="primary" id="rnd">🎲 Zufallskarte</button><button id="rst">Neu starten</button></div></header>
+<div class="grid" id="grid"></div></main>
+<div class="ov" id="ov" role="dialog" aria-modal="true"><div class="panel" id="pn"></div></div>
+<script>
+const D=[
+["Ich bleibe heute zu Hause, (ich – krank sein – weil)","Gestern (ich – meine Oma – besuchen)","Als Kind (ich – nicht lange fernsehen – dürfen)","Fahrrad – leicht – Auto","Feder / Buch / Stein – leicht",["…, weil ich krank bin.","Gestern habe ich meine Oma besucht.","Als Kind durfte ich nicht lange fernsehen.","Das Fahrrad ist leichter als das Auto.","Die Feder ist am leichtesten."]],
+["Maria lernt Deutsch, (sie – in Deutschland arbeiten – wollen – weil)","Letztes Jahr (wir – nach Spanien – fliegen)","Gestern (wir – früh aufstehen – müssen)","Elefant – groß – Pferd","Maus / Pferd / Elefant – groß",["…, weil sie in Deutschland arbeiten will.","Letztes Jahr sind wir nach Spanien geflogen.","Gestern mussten wir früh aufstehen.","Der Elefant ist größer als das Pferd.","Der Elefant ist am größten."]],
+["Ich mag mein Handy, (es – praktisch sein – weil)","Am Samstag (Anna – ihren Geburtstag – feiern)","Letztes Jahr (Tim – noch nicht gut Deutsch sprechen – können)","Rucksack – praktisch – Tasche","Handy / Auto / Fahrrad – praktisch",["…, weil es praktisch ist.","Am Samstag hat Anna ihren Geburtstag gefeiert.","Letztes Jahr konnte Tim noch nicht gut Deutsch sprechen.","Der Rucksack ist praktischer als die Tasche.","Das Handy ist am praktischsten. (Beispiel)"]],
+["Wir gehen nicht ins Kino, (wir – kein Geld haben – weil)","Vor zwei Monaten (meine Schwester – in eine neue Wohnung – umziehen)","Gestern (du – zum Arzt gehen – sollen)","Bus – billig – Taxi","Brot / Käse / Fleisch – billig",["…, weil wir kein Geld haben.","Vor zwei Monaten ist meine Schwester in eine neue Wohnung umgezogen.","Gestern solltest du zum Arzt gehen.","Der Bus ist billiger als das Taxi.","Das Brot ist am billigsten."]],
+["Sara ist müde, (sie – gestern – lange arbeiten – weil)","Gestern (der Unterricht – um 8 Uhr – anfangen)","Als Schüler (ihr – jeden Tag Hausaufgaben machen – müssen)","ich – Wasser / Cola – viel trinken","ich – Wasser / Tee / Kaffee – viel trinken",["…, weil sie gestern lange gearbeitet hat.","Gestern hat der Unterricht um 8 Uhr angefangen.","Als Schüler musstet ihr jeden Tag Hausaufgaben machen.","Ich trinke mehr Wasser als Cola.","Ich trinke am meisten Wasser. (Beispiel)"]],
+["Ich fahre mit dem Fahrrad, (das – gesund sein – weil)","Letzte Woche (du – einen Brief – schreiben)","Mit 18 (er – Arzt werden – wollen)","ich – Tee / Kaffee – gern trinken","ich – Pizza / Pasta / Reis – gern essen",["…, weil das gesund ist.","Letzte Woche hast du einen Brief geschrieben.","Mit 18 wollte er Arzt werden.","Ich trinke lieber Tee als Kaffee.","Ich esse am liebsten Pizza. (Beispiel)"]],
+["Tom kauft kein Auto, (es – zu teuer sein – weil)","Am Wochenende (ich – einen netten Mann – kennenlernen)","Früher (wir – nicht ins Kino gehen – dürfen)","Auto – teuer – Fahrrad","Handy / Auto / Haus – teuer",["…, weil es zu teuer ist.","Am Wochenende habe ich einen netten Mann kennengelernt.","Früher durften wir nicht ins Kino gehen.","Das Auto ist teurer als das Fahrrad.","Das Haus ist am teuersten."]],
+["Meine Schwester ist glücklich, (sie – eine Wohnung – finden – weil)","Zum Geburtstag (Tom – ein Geschenk – bekommen)","Als Kind (ich – früh ins Bett gehen – müssen)","Mein Bruder – jung – ich","Anna (20) / Ben (25) / Clara (30) – jung",["…, weil sie eine Wohnung gefunden hat.","Zum Geburtstag hat Tom ein Geschenk bekommen.","Als Kind musste ich früh ins Bett gehen.","Mein Bruder ist jünger als ich.","Anna ist am jüngsten."]],
+["Wir gehen jetzt, (wir – morgen – früh aufstehen – müssen – weil)","Letztes Wochenende (wir – ein Fest – organisieren)","Gestern (ich – nicht kommen – können)","Wintertag – kurz – Sommertag","Januar / Februar / März – kurz",["…, weil wir morgen früh aufstehen müssen.","Letztes Wochenende haben wir ein Fest organisiert.","Gestern konnte ich nicht kommen.","Der Wintertag ist kürzer als der Sommertag.","Der Februar ist am kürzesten."]],
+["Ich lerne Deutsch, (ich – in Deutschland leben – wollen – weil)","Früher (ich – in Amman – wohnen)","Im Kurs (wir – viel sprechen – sollen)","Nil – lang – Rhein","Rhein / Elbe / Nil – lang",["…, weil ich in Deutschland leben will.","Früher habe ich in Amman gewohnt.","Im Kurs sollten wir viel sprechen.","Der Nil ist länger als der Rhein.","Der Nil ist am längsten."]],
+["Ich mag Lisa, (sie – lustig sein – weil)","Gestern (der Film – mir – gefallen)","Als Kind (er – Clown werden – wollen)","Tom – lustig – Ben","Tom / Ben / Lisa – lustig",["…, weil sie lustig ist.","Gestern hat mir der Film gefallen.","Als Kind wollte er Clown werden.","Tom ist lustiger als Ben.","Lisa ist am lustigsten. (Beispiel)"]],
+["Er geht ins Schuhgeschäft, (er – neue Schuhe – brauchen – weil)","Letzte Woche (ich – eine Wohnung – mieten)","Letzten Monat (meine Eltern – ein Haus – kaufen – wollen)","Mein Handy – neu – dein Handy","Mein Handy / mein Auto / mein Haus – neu",["…, weil er neue Schuhe braucht.","Letzte Woche habe ich eine Wohnung gemietet.","Letzten Monat wollten meine Eltern ein Haus kaufen.","Mein Handy ist neuer als dein Handy.","Mein Handy ist am neuesten. (Beispiel)"]],
+["Ich lerne viel, (die Prüfung – schwer sein – weil)","Gestern (ich – an einem Kurs – teilnehmen)","Als Kind (ich – nicht allein fahren – dürfen)","Koffer – schwer – Tasche","Maus / Hund / Elefant – schwer",["…, weil die Prüfung schwer ist.","Gestern habe ich an einem Kurs teilgenommen.","Als Kind durfte ich nicht allein fahren.","Der Koffer ist schwerer als die Tasche.","Der Elefant ist am schwersten."]]
+];
+const L=["Nebensatz mit weil","Perfekt","Präteritum mit Modalverb","Komparativ","Superlativ"];
+const N=D.length;let S=D.map(()=>false);
+const $=id=>document.getElementById(id);
+function score(){$('score').textContent='Gespielt: '+S.filter(Boolean).length+' / '+N}
+function grid(){$('grid').innerHTML='';D.forEach((d,i)=>{const b=document.createElement('button');b.className='card'+(S[i]?' done':'');
+ b.setAttribute('aria-label','Karte '+(i+1)+(S[i]?' (gespielt)':''));
+ b.innerHTML=S[i]?'<span>'+(i+1)+'</span><span class="st">✓</span>':'<span>'+(i+1)+'</span><small>Karte</small>';
+ b.onclick=()=>open(i);$('grid').appendChild(b)});score()}
+let cur={i:0,t:0};
+function open(i){cur={i,t:0};view();$('ov').classList.add('on')}
+function view(){const{i,t}=cur,d=D[i];if(t===4){S[i]=true;score()}
+ let h='<div class="ph"><h2>Karte '+(i+1)+'</h2><button data-a="close">Schließen</button></div><div class="dots">';
+ for(let k=0;k<5;k++)h+='<span class="dot'+(k<t?' pass':(k===t?' cur':''))+'"></span>';
+ h+='</div><div class="task"><div class="tl">Frage '+(t+1)+' von 5 · '+L[t]+'</div><div class="tq big">'+d[t]+'</div>';
+ h+=t<4?'<div class="nx"><button class="primary" data-a="next">Nächste Frage</button></div>':'<div class="nx"><button class="primary" data-a="nextcard">Nächste Karte</button><button data-a="close">Zurück zu den Karten</button></div>';
+ $('pn').innerHTML=h+'</div>'}
+function pick(from){const f=S.map((s,k)=>s?-1:k).filter(k=>k>=0);if(!f.length)return -1;const a=f.filter(k=>k>from);return a.length?a[0]:f[0]}
+$('pn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.a;
+ if(a==='close')close();else if(a==='next'){cur.t++;view()}
+ else if(a==='nextcard'){const j=pick(cur.i);if(j<0){close();alert('Alle Karten sind gespielt!')}else open(j)}};
+function close(){$('ov').classList.remove('on');grid()}
+$('ov').onclick=e=>{if(e.target.id==='ov')close()};
+document.onkeydown=e=>{if(e.key==='Escape')close()};
+$('rnd').onclick=()=>{const f=S.map((s,k)=>s?-1:k).filter(k=>k>=0);if(!f.length){alert('Alle Karten sind gespielt!');return}open(f[Math.floor(Math.random()*f.length)])};
+$('rst').onclick=()=>{if(confirm('Alle Karten zurücksetzen?')){S=D.map(()=>false);grid()}};
+grid();
+</script></body></html>
